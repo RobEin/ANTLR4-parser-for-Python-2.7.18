@@ -1,6 +1,6 @@
 # The MIT License (MIT)
 # Copyright (c) 2021 Robert Einhorn
-# 
+#
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
 # in the Software without restriction, including without limitation the rights
@@ -18,7 +18,7 @@
 # THE SOFTWARE.
 
 # Project      : A helper class for an ANTLR4 Python lexer grammar that assists in tokenizing indentation
-# 
+#
 # Developed by : Robert Einhorn
 
 from collections import deque
@@ -30,10 +30,10 @@ import sys
 class PythonLexerBase(Lexer):
     INVALID_LENGTH: Literal[-1] = -1
     ERR_TXT: Literal[" ERROR: "] = " ERROR: "
-    TAB_LENGTH: Literal[8] = 8    
+    TAB_LENGTH: Literal[8] = 8
 
-    def __init__(self, input: InputStream, output: TextIO = sys.stdout):
-        super().__init__(input, output)
+    def __init__(self, input_stream: InputStream, output: TextIO = sys.stdout):
+        super().__init__(input_stream, output)
         self._init()
 
     def reset(self) -> None:
@@ -74,7 +74,7 @@ class PythonLexerBase(Lexer):
 
         match self._cur_token.type:
             case self.NEWLINE:
-                self._handle_NEWLINE_token()            
+                self._handle_NEWLINE_token()
             case self.LPAR | self.LSQB | self.LBRACE:
                 self._open_paren_bracket_brace_count += 1
                 self._add_pending_token(self._cur_token)
