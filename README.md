@@ -8,7 +8,22 @@
     - handles the Python indentations
     - and manage many other things
    
- - Example files from: [Python 2.7.18 Standard Lib](https://www.python.org/downloads/release/python-2718/)
+### Recent changes:
+Added support for the Python 2 `__future__` import statement.
+After the following statement, "print" is tokenized as NAME rather than PRINT, allowing it to be parsed as a function call:
+```python
+from __future__ import print_function
+print("Hello", end="!")  # This is a function call, not a print statement.
+```
+
+### Tokenization Compatibility:
+The lexer was tested against the complete source code of the [Python 2.7 Standard Lib](https://github.com/certik/python-2.7/tree/master/Lib) directory. After some conversion, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/certik/python-2.7/blob/master/Lib/tokenize.py)).
+The two lists matched 100%. Naturally, this does not rule out the possibility that the lexer may still contain bugs.
+
+### Limitations:
+This lexer/parser is not intended to detect and report all syntax errors in the Python source code being analyzed.
+The lexer and parser handle erroneous input only to the extent necessary for parsing. Therefore, when processing syntactically invalid source code, the lexer/parser does not guarantee that all errors will be detected or reported.
+For reliable analysis, it is recommended to verify before running the lexer/parser that the source code conforms to the Python language rules, for example by using the appropriate version of the Python interpreter.
 
 
 ### Related links:
