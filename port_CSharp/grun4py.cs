@@ -5,9 +5,9 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// GRUN (Grammar Unit Test) for Python
 /// </summary>
-public class Grun4py
+public static class Grun4py
 {
-    private static readonly string DEFAULT_ENCODING = PythonLexer.DEFAULT_ENCODING; // Python 2 = ASCII, Python 3 = utf-8
+    private static readonly string DEFAULT_ENCODING = PythonLexer.DEFAULT_ENCODING; // Python 2: ASCII, Python 3: utf-8
     private static readonly byte[] UTF8_BOM = [0xEF, 0xBB, 0xBF];
     private static readonly byte[] UTF32_BE_BOM = [0x00, 0x00, 0xFE, 0xFF];
     private static readonly byte[] UTF32_LE_BOM = [0xFF, 0xFE, 0x00, 0x00];
@@ -267,7 +267,7 @@ public class Grun4py
                            && !IsUTF8(commentEncoding);
         if (hasConflict)
         {
-            throw new IOException($"Encoding conflict for '{Path.GetFileName(filePath)}': " + $"UTF-8 BOM and encoding declaration '{commentEncoding}'");
+            throw new IOException($"Encoding conflict for '{Path.GetFileName(filePath)}': {Grun4py.DEFAULT_ENCODING} BOM");
         }
         return string.IsNullOrEmpty(commentEncoding) ? Grun4py.DEFAULT_ENCODING : commentEncoding;
     }

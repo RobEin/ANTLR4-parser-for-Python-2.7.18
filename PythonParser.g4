@@ -126,7 +126,7 @@ power: atom trailer* ('**' factor)?;
 atom: ('(' (yield_expr|testlist_comp)? ')' |
        '[' listmaker? ']' |
        '{' dictorsetmaker? '}' |
-       '`' testlist1 '`' |
+       '`' testlist1 '`' | '.' '.' '.' |  // this (ellipsis) alternative is not present in the published Python 2.7 grammar       
        NAME | NUMBER | STRING+);
 listmaker: test ( list_for | (',' test)* ','? );
 testlist_comp: test ( comp_for | (',' test)* ','? );
