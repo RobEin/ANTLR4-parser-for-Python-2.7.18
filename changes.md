@@ -1,3 +1,6 @@
+# Dec. 02, 2026
+- Added support for ellipsis
+
 # Aug. 08, 2026
 - Added support for `from __future__ import print_function` statement to tokenize "print" keyword as NAME rather than PRINT, allowing it to be parsed as a function call
 

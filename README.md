@@ -9,7 +9,7 @@
     - and manage many other things
    
 ### Recent changes:
-Added support for the Python 2 `__future__` import statement.
+Added support for allipsis and `__future__` import statement.
 After the following statement, "print" is tokenized as NAME rather than PRINT, allowing it to be parsed as a function call:
 ```python
 from __future__ import print_function
