@@ -2,7 +2,8 @@
 
 - added Dart port
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
-- added support for allipsis and `__future__` import statement
+- added support for allipsis
+- added support for `__future__` import statement
 
 # Aug. 08, 2026
 - Added support for `from __future__ import print_function` statement to tokenize "print" keyword as NAME rather than PRINT, allowing it to be parsed as a function call
