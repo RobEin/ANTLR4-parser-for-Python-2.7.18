@@ -9,7 +9,9 @@
     - and manage many other things
    
 ### Recent changes:
-Added support for allipsis and `__future__` import statement.
+- added Dart port
+- removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
+- added support for allipsis and `__future__` import statement
 After the following statement, "print" is tokenized as NAME rather than PRINT, allowing it to be parsed as a function call:
 ```python
 from __future__ import print_function
