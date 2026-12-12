@@ -1,26 +1,19 @@
-# ANTLR4 parser for Python 2.7.18 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## ANTLR4 parser for Python 2.7.18 &nbsp; [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ### About files:
- - PythonParser.g4
-   is the ANTLR4 parser grammar that based on the last official [Python 2 grammar](https://docs.python.org/2.7/reference/grammar.html)
+- PythonParser.g4 is the ANTLR4 parser grammar based on the last official [Python 2 grammar](https://docs.python.org/2.7/reference/grammar.html)
+- PythonLexerBase:
+ 
+    - handles Python indentation
+    - creates an ENCODING token
 
-  - PythonLexerBase:
-    - handles the Python indentations
-    - and manage many other things
-   
 ### Recent changes:
-- added Dart port
+- added Dart, Go ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
-- added support for allipsis
-- added support for `__future__` import statement
-  After the following statement, "print" is tokenized as NAME rather than PRINT, allowing it to be parsed as a function call:
-```python
-from __future__ import print_function
-print("Hello", end="!")  # This is a function call, not a print statement.
-```
+- added support for ellipsis
 
 ### Tokenization Compatibility:
-The lexer was tested against the complete source code of the [Python 2.7 Standard Lib](https://github.com/certik/python-2.7/tree/master/Lib) directory. After some conversion, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/certik/python-2.7/blob/master/Lib/tokenize.py)).
+The lexer was tested against the complete source code of the [Python 2.7 standard library](https://github.com/certik/python-2.7/tree/master/Lib) directory. After the necessary conversions, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/certik/python-2.7/blob/master/Lib/tokenize.py)).
 The two lists matched 100%. Naturally, this does not rule out the possibility that the lexer may still contain bugs.
 
 ### Limitations:
@@ -40,6 +33,6 @@ For reliable analysis, it is recommended to verify before running the lexer/pars
 
 [Python 2.7 Lexical Analysis](https://docs.python.org/2.7/reference/lexical_analysis.html)
 
-[ANTLR4 parser for Python 3.8](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8)
+[ANTLR4 parser for Python 3.8](https://github.com/RobEin/ANTLR4-parser-for-Python-3.8.20)
 
 [ANTLR4 Python parser based on the official PEG grammar](https://github.com/RobEin/ANTLR4-Python-parser-by-PEG)
