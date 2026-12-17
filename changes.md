@@ -1,8 +1,7 @@
 # Dec. 02, 2026
 
-- added Dart, Go ports
+- added Dart, Go and Swift ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
-- added support for ellipsis
 
 # Aug. 08, 2026
 - Added support for the `from __future__ import print_function` statement to tokenize "print" keyword as NAME rather than PRINT, allowing it to be parsed as a function call
