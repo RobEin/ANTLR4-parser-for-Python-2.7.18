@@ -10,7 +10,7 @@
 ### Recent changes:
 - added Dart, Go, Swift and C++ ports
 - removed the check for inconsistent use of tabs and spaces in indentation in PythonLexerBase class
-- added support for ellipsis
+
 
 ### Tokenization Compatibility:
 The lexer was tested against the complete source code of the [Python 2.7 standard library](https://github.com/certik/python-2.7/tree/master/Lib) directory. After the necessary conversions, the token text list generated from all source files was compared with the token text list produced by Python's tokenizer ([tokenize.py](https://github.com/certik/python-2.7/blob/master/Lib/tokenize.py)).
